@@ -129,6 +129,10 @@ def check_4_embeddings() -> bool:
 
 def test_4_embeddings():
     """Test 4: Embeddings Generation"""
+
+    if not os.getenv("GOOGLE_API_KEY"):
+        import pytest  # type: ignore
+        pytest.skip("GOOGLE_API_KEY not configured")
     assert check_4_embeddings() is True
 
 def check_5_retriever() -> bool:
@@ -156,6 +160,10 @@ def check_5_retriever() -> bool:
 
 def test_5_retriever():
     """Test 5: Document Retrieval"""
+
+    if not os.getenv("GOOGLE_API_KEY"):
+        import pytest  # type: ignore
+        pytest.skip("GOOGLE_API_KEY not configured")
     assert check_5_retriever() is True
 
 def check_6_llm() -> bool:
@@ -185,6 +193,10 @@ def check_6_llm() -> bool:
 
 def test_6_llm():
     """Test 6: LLM Connection"""
+
+    if not os.getenv("GOOGLE_API_KEY"):
+        import pytest  # type: ignore
+        pytest.skip("GOOGLE_API_KEY not configured")
     assert check_6_llm() is True
 
 def check_7_rag_chain() -> bool:
@@ -214,6 +226,10 @@ def check_7_rag_chain() -> bool:
 
 def test_7_rag_chain():
     """Test 7: Complete RAG Chain"""
+
+    if not os.getenv("GOOGLE_API_KEY"):
+        import pytest  # type: ignore
+        pytest.skip("GOOGLE_API_KEY not configured")
     assert check_7_rag_chain() is True
 
 def check_8_api() -> bool:

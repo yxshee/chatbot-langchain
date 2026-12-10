@@ -129,7 +129,7 @@ def create_langsmith_dataset(dataset_name="RBI-NBFC-FAQ-v1", limit=None):
 
     try:
         try:
-            existing_dataset = client.read_dataset(dataset_name=dataset_name)
+            client.read_dataset(dataset_name=dataset_name)
             print(f"⚠️  Dataset '{dataset_name}' already exists")
             user_input = input("Delete and recreate? (yes/no): ").strip().lower()
             if user_input == 'yes':
@@ -138,7 +138,7 @@ def create_langsmith_dataset(dataset_name="RBI-NBFC-FAQ-v1", limit=None):
             else:
                 print("❌ Aborted")
                 sys.exit(0)
-        except:
+        except Exception:
             pass
 
         dataset = client.create_dataset(

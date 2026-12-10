@@ -99,8 +99,8 @@ def main() -> int:
         if vectorstore is None:
             raise RuntimeError("Vector store not loaded; skipping end-to-end test")
 
-        from langchain.chains import RetrievalQA
-        from langchain.prompts import PromptTemplate
+        from langchain_core.output_parsers import StrOutputParser
+        from langchain_core.prompts import PromptTemplate
         from langchain_google_genai import ChatGoogleGenerativeAI
 
         llm = ChatGoogleGenerativeAI(
@@ -121,20 +121,16 @@ def main() -> int:
 
         retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 
-        qa_chain = RetrievalQA.from_chain_type(
-            llm=llm,
-            chain_type="stuff",
-            retriever=retriever,
-            chain_type_kwargs={"prompt": prompt},
-            return_source_documents=True
-        )
+        qa_chain = prompt | llm | StrOutputParser()
 
         question = "What is the minimum Net Owned Fund requirement for NBFCs?"
-        result = qa_chain({"query": question})
+        source_docs = retriever.invoke(question)
+        context = "\n\n".join(doc.page_content for doc in source_docs)
+        answer = qa_chain.invoke({"context": context, "question": question})
 
         print(f"Question: {question}")
-        print(f"✅ Answer: {result['result']}")
-        print(f"✅ Sources: {len(result['source_documents'])} documents")
+        print(f"✅ Answer: {answer}")
+        print(f"✅ Sources: {len(source_docs)} documents")
     except Exception as e:
         print(f"❌ RAG pipeline test failed: {e}")
         import traceback

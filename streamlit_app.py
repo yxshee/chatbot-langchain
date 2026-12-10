@@ -283,12 +283,21 @@ st.markdown(
 
 top_left, top_mid, top_right = st.columns([1.2, 1.2, 1.6])
 with top_left:
-    st.markdown("<div class='card'><h3>What this is</h3><div class='muted'>A chat UI over RBI NBFC guidance using Retrieval‑Augmented Generation.</div></div>", unsafe_allow_html=True)
+    st.markdown(
+        "<div class='card'><h3>What this is</h3><div class='muted'>A chat UI over RBI NBFC guidance "
+        "using Retrieval‑Augmented Generation.</div></div>",
+        unsafe_allow_html=True,
+    )
 with top_mid:
-    st.markdown("<div class='card'><h3>How it answers</h3><div class='muted'>It retrieves relevant passages from the PDF index, then drafts a grounded response.</div></div>", unsafe_allow_html=True)
+    st.markdown(
+        "<div class='card'><h3>How it answers</h3><div class='muted'>It retrieves relevant passages "
+        "from the PDF index, then drafts a grounded response.</div></div>",
+        unsafe_allow_html=True,
+    )
 with top_right:
     st.markdown(
-        "<div class='card'><h3>Tips</h3><div class='muted'>Be specific (e.g., ‘Net Owned Fund’), ask one question at a time, and check sources for the exact wording.</div></div>",
+        "<div class='card'><h3>Tips</h3><div class='muted'>Be specific (e.g., ‘Net Owned Fund’), "
+        "ask one question at a time, and check sources for the exact wording.</div></div>",
         unsafe_allow_html=True,
     )
 
