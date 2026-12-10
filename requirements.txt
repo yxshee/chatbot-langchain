@@ -1,37 +1,37 @@
 # Core LangChain and OpenRouter
 langchain==0.2.16
-langchain-community==0.2.16
+langchain-community==0.4.2
 langchain-core==0.2.41
 langchain-google-genai>=1.0.0
-langsmith==0.1.129
+langsmith==0.16.9
 
 # Vector stores and embeddings
-faiss-cpu==1.8.0
+faiss-cpu==1.16.1
 
 # PDF processing
 pypdf==4.3.1
 pymupdf==1.24.10
 
 # Text splitting and utilities
-tiktoken==0.7.0
+tiktoken==0.14.0
 
 # Web scraping for FAQ
-requests==2.33.0
-beautifulsoup4==4.12.3
+requests==2.34.2
+beautifulsoup4==4.15.0
 lxml==5.3.0
 
 # API and server
-fastapi==0.112.1
-uvicorn[standard]==0.30.6
-pydantic==2.8.2
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
 
 # Environment management
-python-dotenv==1.2.2
+python-dotenv==1.2.4
 
 # Data science and evaluation
 pandas==2.2.2
 numpy==1.26.4
-scikit-learn==1.5.1
+scikit-learn==1.9.1
 
 # Logging
 structlog==24.4.0
