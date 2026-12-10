@@ -30,7 +30,7 @@ python-dotenv==1.2.2
 
 # Data science and evaluation
 pandas==2.2.2
-numpy==1.26.4
+numpy==2.4.6
 scikit-learn==1.5.1
 
 # Logging
