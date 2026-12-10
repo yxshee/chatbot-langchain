@@ -5,9 +5,10 @@ from pathlib import Path
 from typing import List, Optional
 
 import faiss
-from langchain.schema import Document
 from langchain_community.vectorstores import FAISS
+from langchain_core.documents import Document
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from pydantic import SecretStr
 
 from ..config import (
     GOOGLE_API_KEY,
@@ -37,12 +38,12 @@ def build_vector_store(
 ) -> FAISS:
     """
     Build a FAISS vector store from documents.
-    
+
     Args:
         documents: List of document chunks
         api_key: Google API key (default: from config)
         output_path: Path to save the vector store (default: from config)
-    
+
     Returns:
         FAISS vector store instance
     """
@@ -54,7 +55,7 @@ def build_vector_store(
     # Initialize embeddings
     embeddings = GoogleGenerativeAIEmbeddings(
         model=GOOGLE_EMBEDDING_MODEL,
-        google_api_key=api_key,
+        api_key=SecretStr(api_key) if api_key else None,
     )
 
     # Create vector store
@@ -79,18 +80,18 @@ def ingest_documents(
 ) -> FAISS:
     """
     Complete document ingestion pipeline.
-    
+
     Loads PDF, splits into chunks, creates embeddings, and saves vector store.
-    
+
     Args:
         pdf_path: Path to PDF file (default: from config)
         output_path: Path to save vector store (default: from config)
         api_key: Google API key (default: from config)
         force: Force re-ingestion even if vector store exists
-    
+
     Returns:
         FAISS vector store instance
-    
+
     Raises:
         FileNotFoundError: If PDF file doesn't exist
     """
@@ -113,7 +114,7 @@ def ingest_documents(
         api_key = api_key or GOOGLE_API_KEY
         embeddings = GoogleGenerativeAIEmbeddings(
             model=GOOGLE_EMBEDDING_MODEL,
-            google_api_key=api_key,
+            api_key=SecretStr(api_key) if api_key else None,
         )
         vectorstore = FAISS.load_local(
             output_path,

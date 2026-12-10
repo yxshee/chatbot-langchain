@@ -134,12 +134,12 @@ async def health_check():
 async def ask_question(request: QuestionRequest):
     """
     Ask a question about RBI NBFC regulations.
-    
+
     This endpoint uses a Retrieval-Augmented Generation (RAG) pipeline to:
     1. Retrieve relevant context from RBI Master Direction document
     2. Generate accurate answers using Google Gemini
     3. Provide source attribution
-    
+
     Example request:
     ```json
     {
@@ -147,7 +147,7 @@ async def ask_question(request: QuestionRequest):
         "max_sources": 4
     }
     ```
-    
+
     Example response:
     ```json
     {
@@ -198,13 +198,13 @@ async def ask_question(request: QuestionRequest):
     except FileNotFoundError as e:
         raise HTTPException(
             status_code=503,
-            detail=f"Vector store not found. Please run document ingestion first. Error: {str(e)}"
-        )
+            detail=f"Vector store not found. Please run document ingestion first. Error: {str(e)}",
+        ) from e
     except Exception as e:
         raise HTTPException(
             status_code=500,
-            detail=f"Error processing question: {str(e)}"
-        )
+            detail=f"Error processing question: {str(e)}",
+        ) from e
 
 
 if __name__ == "__main__":

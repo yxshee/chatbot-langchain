@@ -17,8 +17,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Import the FastAPI app from the modular structure
-from src.rbi_nbfc_chatbot.api import app
-from src.rbi_nbfc_chatbot.config import API_HOST, API_PORT
+from src.rbi_nbfc_chatbot.api import app  # noqa: E402
+from src.rbi_nbfc_chatbot.config import API_HOST, API_PORT  # noqa: E402
 
 if __name__ == "__main__":
     import uvicorn

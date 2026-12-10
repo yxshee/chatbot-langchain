@@ -7,9 +7,10 @@ import os
 from typing import Optional
 
 import faiss
-from langchain.schema.retriever import BaseRetriever
 from langchain_community.vectorstores import FAISS
+from langchain_core.retrievers import BaseRetriever
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from pydantic import SecretStr
 
 from ..config import (
     GOOGLE_API_KEY,
@@ -38,15 +39,15 @@ def create_retriever(
 ) -> BaseRetriever:
     """
     Create a FAISS retriever for document search.
-    
+
     Args:
         index_path: Path to FAISS index directory (default: from config)
         k: Number of documents to retrieve (default: from config)
         api_key: Google API key (default: from config)
-    
+
     Returns:
         BaseRetriever: Configured FAISS retriever
-    
+
     Raises:
         FileNotFoundError: If FAISS index doesn't exist
         ValueError: If API key is missing
@@ -76,7 +77,7 @@ def create_retriever(
     # Initialize embeddings
     embeddings = GoogleGenerativeAIEmbeddings(
         model=GOOGLE_EMBEDDING_MODEL,
-        google_api_key=api_key,
+        api_key=SecretStr(api_key),
     )
 
     # Load vector store
